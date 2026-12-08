@@ -21,7 +21,8 @@
 
 ```bash
 git clone https://github.com/sashoklazarev3-ctrl/turso-ai-edge-platform.git
-cd turso-ai-edge-platform
+cd turso-ai-edge-platform``` 
+
 
 
  Шаг 2: Запуск этапов
