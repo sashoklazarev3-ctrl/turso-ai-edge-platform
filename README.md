@@ -21,5 +21,46 @@
 
 ### Шаг 1: Клонирование репозитория
 ```bash
-git clone https://github.com/ВАШ_ЛОГИН/turso-ai-edge-platform.git
+git clone https://github.com/sashoklazarev3-ctrl/turso-ai-edge-platform.git
 cd turso-ai-edge-platform
+### Шаг 2: Запуск этапов
+Каждый этап — это отдельный проект. Перейдите в папку нужного этапа и запустите его.
+Запуск Этапа 1 и 2 (CRUD и Sync):
+bash
+**cd** turso-edge-agent
+**cargo** run
+Запуск Этапа 3 (Бенчмарк MVCC):
+bash
+**cd** turso-mvcc-bench
+**cargo** run
+Запуск Этапа 4 (Векторный поиск RAG):
+bash
+**cd** turso-rag-agent
+**cargo** run
+Запуск Этапа 5 (Мультитенантность):
+bash
+**cd** turso-multitenant
+**cargo** run
+
+---
+
+📊 Результаты бенчмарков
+В ходе нагрузочного тестирования (Этап 3) была проверена работа MVCC при 16 параллельных транзакциях (**BEGIN CONCURRENT**).
+•	Время выполнения: 122 мс (включая накладные расходы на запуск потоков Tokio).
+•	Консистентность данных: Сумма обновлений сошлась (16/16), потерянных обновлений (lost updates) нет.
+•	Вывод: Turso успешно справляется с конкурентными записями без блокировок, что подтверждает решение проблемы single-writer классического SQLite.
+
+
+---
+
+📸 Скриншоты мониторинга и работы
+1. Мониторинг изолированных баз данных (Мультитенантность)
+Физическое создание отдельных файлов **.dbм для каждого AI-агента (**agent-marketing**, **agent-support**, **agent-coder**).
+https://screenshots/dbs.png
+2. Мониторинг выполнения транзакций (MVCC)
+Код параллельного запуска транзакций и результат выполнения бенчмарка (16 из 16 успешно).
+<table> <tr> <td><img src="screenshots/mvcc.png" width="400" alt="Код MVCC"/></td> <td><img src="screenshots/mvcc_result.png" width="400" alt="Результат MVCC"/></td> </tr> </table>
+3. Работа векторного поиска (RAG)
+Код настройки векторного поиска и результат выполнения similarity search (поиска ближайшего соседа).
+<table> <tr> <td><img src="screenshots/rag_code.png" width="400" alt="Код RAG"/></td> <td><img src="screenshots/rag_result.png" width="400" alt="Результат RAG"/></td> </tr> </table> ```
+
