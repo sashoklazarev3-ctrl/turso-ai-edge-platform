@@ -59,31 +59,28 @@ cargo run
 - **Консистентность данных:** Сумма обновлений сошлась (16/16), потерянных обновлений (lost updates) нет.
 - **Вывод:** Turso успешно справляется с конкурентными записями без блокировок, что подтверждает решение проблемы single-writer классического SQLite.
 
-### Часть 3: Скриншоты
-
 ## Скриншоты мониторинга и работы
 
 ### 1. Мониторинг изолированных баз данных (Мультитенантность)
 Физическое создание отдельных файлов .db для каждого AI-агента (agent-marketing, agent-support, agent-coder).
 
-![Скриншот файловой системы](screenshots/dbs.png)
+<img src="screenshots/dbs.png" alt="Скриншот файловой системы" width="800">
 
 ### 2. Мониторинг выполнения транзакций (MVCC)
 Код параллельного запуска транзакций:
 
-![Код MVCC](screenshots/mvcc.png)
+<img src="screenshots/mvcc.png" alt="Код MVCC" width="800">
 
 Результат выполнения бенчмарка (16 из 16 успешно):
 
-![Результат MVCC](screenshots/mvcc_result.png)
+<img src="screenshots/mvcc_result.png" alt="Результат MVCC" width="800">
 
 ### 3. Работа векторного поиска (RAG)
 Код настройки векторного поиска:
 
-![Код RAG](screenshots/rag_code.png)
+<img src="screenshots/rag_code.png" alt="Код RAG" width="800">
 
 Результат выполнения similarity search (поиска ближайшего соседа):
 
-![Результат RAG](screenshots/rag_result.png)омпилятор C++ (MSVC Build Tools для Windows).
-- Git (для клонирования репозитория).
+<img src="screenshots/rag_result.png" alt="Результат RAG" width="800">
 
