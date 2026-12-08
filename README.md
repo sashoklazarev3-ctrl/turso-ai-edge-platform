@@ -21,11 +21,11 @@
 
 ```bash
 git clone https://github.com/sashoklazarev3-ctrl/turso-ai-edge-platform.git
-cd turso-ai-edge-platform``` 
+cd turso-ai-edge-platform
 
 
 
- Шаг 2: Запуск этапов
+### Шаг 2: Запуск этапов
 
 Каждый этап — это отдельный проект. Перейдите в папку нужного этапа и запустите его.
 
